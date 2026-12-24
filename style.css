@@ -263,9 +263,8 @@ a {
 
 .experience-badge {
     position: absolute;
-    bottom: 30px;
-    left: -30px;
-    /* Slight overlap */
+    top: 20px;
+    left: 20px;
     background-color: var(--white);
     padding: 20px 30px;
     border-radius: 4px;
@@ -333,13 +332,16 @@ a {
 
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 20px;
 }
 
 .service-card {
     background-color: var(--off-white);
-    padding: 30px 15px;
+    flex: 0 1 340px;
+    padding: 30px 24px;
     border-radius: 8px;
     text-align: center;
     transition: var(--transition-smooth);
@@ -368,7 +370,7 @@ a {
 
 .service-text {
     color: var(--text-muted);
-    font-size: 0.85rem;
+    font-size: 1rem;
 }
 
 /* ==========================================================================
@@ -458,6 +460,7 @@ a {
 }
 
 .gallery-img {
+    width: 100%;
     height: 350px;
     object-fit: cover;
     border-radius: 4px;
@@ -690,11 +693,19 @@ a {
     }
 
     .experience-badge {
-        left: 20px;
-        bottom: 20px;
+        top: 12px;
+        left: 12px;
+        padding: 10px 16px;
     }
 
-    .services-grid,
+    .badge-number {
+        font-size: 1.6rem;
+    }
+
+    .badge-text {
+        font-size: 0.7rem;
+    }
+
     .gallery-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -719,9 +730,25 @@ a {
         font-size: 2.5rem;
     }
 
-    .services-grid,
     .gallery-grid {
         grid-template-columns: 1fr;
+    }
+
+    .service-card {
+        flex-basis: 100%;
+    }
+
+    .desktop-nav.open {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 24px;
+        background-color: var(--white);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.08);
     }
 
     .footer-container {
